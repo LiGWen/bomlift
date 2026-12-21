@@ -13,3 +13,5 @@ Thumbs.db
 tests/fixtures/_scan_page.png
 .preview/
 assets/promo_frames/
+
+*.miora

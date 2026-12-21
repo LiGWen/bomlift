@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>BOMLift promo frames</title>
+<style>
+  :root {
+    --paper: #f2efe6;
+    --paper-2: #e9e4d6;
+    --card: #fbf9f3;
+    --ink: #0d1b24;
+    --ink-2: #2f444e;
+    --muted: #66777f;
+    --line: #cfc9ba;
+    --line-soft: #ddd8ca;
+    --accent: #c9f24d;
+    --accent-deep: #a9d92c;
+    --accent-ink: #182208;
+    --navy: #0f2a3d;
+    --ok: #0e7a52;
+    --warn: #b4450f;
+    --mono: "JetBrains Mono", "IBM Plex Mono", Consolas, "SFMono-Regular", ui-monospace, monospace;
+    --sans: "Inter", "Segoe UI", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; width: 1920px; height: 1080px; overflow: hidden; }
+  body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  body.tall { width: 1080px; height: 1920px; }
+
+  .scene {
+    position: relative;
+    display: none;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(rgba(13, 27, 36, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(13, 27, 36, 0.035) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+  .scene.on { display: block; }
+  .scene.dark {
+    background-color: #0d1e2b;
+    background-image:
+      linear-gradient(rgba(201, 242, 77, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201, 242, 77, 0.055) 1px, transparent 1px);
+    background-size: 36px 36px;
+    color: #f2efe6;
+  }
+
+  /* ---------- shared chrome ---------- */
+  .topbar {
+    position: absolute; left: 100px; right: 100px; top: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 18px; }
+  .brand img { width: 64px; height: 64px; border-radius: 15px; box-shadow: 4px 4px 0 rgba(13,27,36,.16); }
+  .brand .word { font-size: 40px; font-weight: 800; letter-spacing: -0.02em; }
+  .scene.dark .brand img { box-shadow: 4px 4px 0 rgba(201,242,77,.22); }
+  .top-right {
+    font-family: var(--mono); font-size: 21px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ink-2); display: flex; align-items: center; gap: 14px;
+  }
+  .scene.dark .top-right { color: rgba(242,239,230,.66); }
+  .top-right::before { content: ""; width: 34px; height: 3px; background: var(--ink); }
+  .scene.dark .top-right::before { background: var(--accent); }
+
+  .foot {
+    position: absolute; left: 100px; right: 100px; bottom: 44px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: var(--mono); font-size: 21px; letter-spacing: 0.04em; color: var(--muted);
+  }
+  .scene.dark .foot { color: rgba(242,239,230,.5); }
+  .foot .idx { display: flex; align-items: center; gap: 14px; }
+  .foot .idx b { color: var(--ink); font-weight: 700; }
+  .scene.dark .foot .idx b { color: var(--accent); }
+  .foot .bar { display: inline-block; width: 120px; height: 6px; background: rgba(13,27,36,.12); position: relative; }
+  .scene.dark .foot .bar { background: rgba(242,239,230,.16); }
+  .foot .bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent-deep); }
+
+  .eyebrow {
+    font-family: var(--mono); font-size: 23px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--ink-2); display: inline-flex; align-items: center; gap: 16px;
+  }
+  .eyebrow::before { content: ""; width: 44px; height: 3px; background: var(--ink); }
+  .scene.dark .eyebrow { color: var(--accent); }
+  .scene.dark .eyebrow::before { background: var(--accent); }
+
+  h1, h2, h3, p { margin: 0; }
+  .hl { background: var(--accent); padding: 0 10px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .mono { font-family: var(--mono); }
+
+  .chip {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--mono); font-size: 23px; letter-spacing: 0.06em;
+    border: 2px solid var(--ink); background: var(--card);
+    padding: 10px 18px; box-shadow: 3px 3px 0 rgba(13,27,36,.9);
+  }
+  .chip.lime { background: var(--accent); color: var(--accent-ink); box-shadow: 3px 3px 0 rgba(13,27,36,.9); }
+  .scene.dark .chip { border-color: rgba(242,239,230,.35); background: rgba(242,239,230,.06); color: #f2efe6; box-shadow: none; }
+
+  .browser {
+    border: 2.5px solid var(--ink); background: var(--card);
+    box-shadow: 12px 12px 0 rgba(13,27,36,.9);
+    overflow: hidden;
+  }
+  .browser-bar {
+    display: flex; align-items: center; gap: 10px;
+    padding: 0 20px; height: 52px; background: var(--paper-2);
+    border-bottom: 2px solid var(--ink);
+  }
+  .browser-bar .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--ink); opacity: .28; }
+  .browser-bar .url {
+    margin-left: 16px; flex: 1; height: 30px; border: 1.5px solid var(--line);
+    background: var(--card); font-family: var(--mono); font-size: 17px; color: var(--muted);
+    display: flex; align-items: center; padding: 0 14px;
+  }
+  .browser-body { position: relative; overflow: hidden; background: var(--paper); }
+  .browser-body img { display: block; width: 100%; }
+
+  /* ============================================================
+     S01 — title
+     ============================================================ */
+  #s01 .inner { position: absolute; left: 110px; top: 196px; width: 1130px; }
+  #s01 h1 { font-size: 132px; line-height: 1.0; font-weight: 900; letter-spacing: -0.035em; margin-top: 34px; }
+  #s01 .sub { margin-top: 34px; font-size: 46px; font-weight: 800; color: var(--ink-2); letter-spacing: -0.01em; }
+  #s01 .desc { margin-top: 18px; font-size: 30px; color: var(--muted); line-height: 1.5; }
+  #s01 .chips { margin-top: 40px; display: flex; gap: 18px; flex-wrap: wrap; }
+  #s01 .hero-art { position: absolute; right: 88px; top: 272px; width: 590px; }
+  #s01 .tcard { border: 2.5px solid var(--ink); background: var(--card); box-shadow: 10px 10px 0 rgba(13,27,36,.9); }
+  #s01 .tcard .th {
+    display: grid; grid-template-columns: 1.5fr .8fr .8fr; background: var(--ink); color: var(--card);
+    font-family: var(--mono); font-size: 19px; letter-spacing: .08em; padding: 14px 20px;
+  }
+  #s01 .tcard .tr {
+    display: grid; grid-template-columns: 1.5fr .8fr .8fr; align-items: center;
+    padding: 19px 20px; border-bottom: 1px solid var(--line-soft);
+    font-family: var(--mono); font-size: 22px; color: var(--ink-2);
+  }
+  #s01 .tcard .tr:last-child { border-bottom: 0; }
+  #s01 .tcard .tr b { font-weight: 700; color: var(--ink); }
+  #s01 .okchip {
+    display: inline-block; margin-top: 26px; background: var(--accent); border: 2.5px solid var(--ink);
+    padding: 14px 24px; font-family: var(--mono); font-size: 21px; font-weight: 700; letter-spacing: .06em; color: var(--accent-ink);
+    box-shadow: 5px 5px 0 rgba(13,27,36,.9); white-space: nowrap;
+  }
+  #s01 .stamp {
+    position: absolute; right: -14px; top: -26px; transform: rotate(5deg);
+    background: var(--ink); color: var(--accent); font-family: var(--mono); font-size: 21px;
+    padding: 10px 18px; letter-spacing: .08em; border: 2px solid var(--ink);
+  }
+
+  /* ============================================================
+     S02 — pain (dark)
+     ============================================================ */
+  #s02 .head { position: absolute; left: 100px; top: 152px; width: 1720px; }
+  #s02 h2 { font-size: 104px; line-height: 1.06; font-weight: 900; letter-spacing: -0.03em; margin-top: 30px; }
+  #s02 .lead { margin-top: 26px; font-size: 35px; color: rgba(242,239,230,.72); max-width: 1460px; line-height: 1.5; }
+  #s02 .cards { position: absolute; left: 100px; right: 100px; bottom: 140px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  #s02 .pcard { border: 2px solid rgba(242,239,230,.22); background: rgba(242,239,230,.045); padding: 34px 34px 30px; min-height: 264px; position: relative; }
+  #s02 .pcard .no { font-family: var(--mono); font-size: 19px; letter-spacing: .14em; color: var(--accent); }
+  #s02 .pcard h3 { font-size: 40px; font-weight: 800; margin-top: 16px; letter-spacing: -0.01em; }
+  #s02 .pcard p { margin-top: 14px; font-size: 26px; line-height: 1.48; color: rgba(242,239,230,.7); }
+  #s02 .pcard code { font-family: var(--mono); font-size: 24px; background: rgba(201,242,77,.14); color: var(--accent); padding: 2px 8px; white-space: nowrap; }
+  #s02 .pcard .xl { position: absolute; right: 26px; top: 22px; font-size: 40px; opacity: .5; }
+
+  /* ============================================================
+     split layout (S03, S04, S06)
+     ============================================================ */
+  .split { position: absolute; inset: 0; display: flex; align-items: center; gap: 64px; padding: 150px 100px 110px; }
+  .split .col-text { flex: 0 0 640px; }
+  .split .col-shot { flex: 1 1 auto; min-width: 0; }
+  .split h2 { font-size: 84px; line-height: 1.08; font-weight: 900; letter-spacing: -0.03em; margin-top: 26px; }
+  .split .lead { margin-top: 24px; font-size: 31px; line-height: 1.55; color: var(--ink-2); }
+  .split .bullets { margin-top: 34px; display: flex; flex-direction: column; gap: 18px; }
+  .split .bullet { display: flex; gap: 16px; align-items: flex-start; font-size: 29px; line-height: 1.4; color: var(--ink); font-weight: 600; }
+  .split .bullet .tick {
+    flex: 0 0 36px; height: 36px; border: 2px solid var(--ink); background: var(--accent);
+    display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; margin-top: 3px;
+  }
+  .split .bullet small { display: block; font-family: var(--mono); font-size: 20px; font-weight: 400; color: var(--muted); margin-top: 6px; letter-spacing: .01em; }
+
+  .callout {
+    position: absolute; display: flex; align-items: center; gap: 12px;
+    background: var(--ink); color: var(--card); font-family: var(--mono); font-size: 22px;
+    padding: 12px 18px; border: 2px solid var(--ink); box-shadow: 6px 6px 0 rgba(13,27,36,.25);
+    white-space: nowrap;
+  }
+  .callout.lime { background: var(--accent); color: var(--accent-ink); box-shadow: 6px 6px 0 rgba(13,27,36,.85); }
+  .callout.warn { background: #b4450f; border-color: #7c2f09; color: #fff3e8; }
+  .pin {
+    position: absolute; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent); border: 3px solid var(--ink); box-shadow: 0 0 0 6px rgba(201,242,77,.35);
+  }
+
+  /* S03 specifics */
+  #s03 .browser-body { height: 604px; }
+
+  /* S04 specifics */
+  #s04 .browser-body { height: 590px; }
+
+  /* ============================================================
+     S05 — edit + export
+     ============================================================ */
+  #s05 .head { position: absolute; left: 100px; top: 150px; width: 1720px; }
+  #s05 h2 { font-size: 100px; line-height: 1.05; font-weight: 900; letter-spacing: -0.03em; margin-top: 28px; }
+  #s05 .lead { margin-top: 22px; font-size: 34px; color: var(--ink-2); max-width: 1300px; line-height: 1.5; }
+  #s05 .exports { position: absolute; left: 100px; right: 100px; bottom: 238px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+  #s05 .ecard { border: 2.5px solid var(--ink); background: var(--card); padding: 36px 36px 30px; position: relative; box-shadow: 8px 8px 0 rgba(13,27,36,.9); }
+  #s05 .ecard .ext { font-family: var(--mono); font-size: 84px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+  #s05 .ecard .ext span { color: var(--accent-deep); }
+  #s05 .ecard h3 { font-size: 34px; font-weight: 800; margin-top: 18px; }
+  #s05 .ecard p { margin-top: 10px; font-size: 25px; color: var(--muted); line-height: 1.45; }
+  #s05 .ecard .tag { position: absolute; top: -17px; right: 22px; background: var(--ink); color: var(--accent); font-family: var(--mono); font-size: 18px; padding: 6px 12px; letter-spacing: .08em; }
+  #s05 .footnote { position: absolute; left: 100px; right: 100px; bottom: 132px; display: flex; gap: 16px; align-items: center; font-size: 27px; color: var(--ink-2); font-weight: 600; }
+
+  /* ============================================================
+     S07 — privacy (dark)
+     ============================================================ */
+  #s07 .head { position: absolute; left: 100px; top: 146px; width: 1720px; }
+  #s07 h2 { font-size: 96px; font-weight: 900; letter-spacing: -0.03em; margin-top: 28px; line-height: 1.06; }
+  #s07 .lead { margin-top: 22px; font-size: 33px; color: rgba(242,239,230,.72); max-width: 1380px; line-height: 1.5; }
+  #s07 .flow { position: absolute; left: 100px; right: 100px; top: 560px; display: flex; align-items: stretch; gap: 0; }
+  #s07 .fbox { flex: 1; border: 2px solid rgba(242,239,230,.25); background: rgba(242,239,230,.045); padding: 28px 24px; text-align: center; }
+  #s07 .fbox .k { font-family: var(--mono); font-size: 18px; letter-spacing: .14em; color: var(--accent); }
+  #s07 .fbox .t { font-size: 32px; font-weight: 800; margin-top: 12px; }
+  #s07 .fbox .d { font-size: 22px; color: rgba(242,239,230,.6); margin-top: 8px; line-height: 1.4; }
+  #s07 .farrow { flex: 0 0 66px; display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 40px; font-family: var(--mono); }
+  #s07 .pills { position: absolute; left: 100px; right: 100px; bottom: 146px; display: flex; gap: 18px; flex-wrap: wrap; }
+
+  /* ============================================================
+     S08 — audience
+     ============================================================ */
+  #s08 .head { position: absolute; left: 100px; top: 150px; width: 1720px; }
+  #s08 h2 { font-size: 100px; font-weight: 900; letter-spacing: -0.03em; margin-top: 28px; line-height: 1.05; }
+  #s08 .lead { margin-top: 22px; font-size: 34px; color: var(--ink-2); line-height: 1.5; }
+  #s08 .roles { position: absolute; left: 100px; right: 100px; bottom: 150px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+  #s08 .rcard { border: 2.5px solid var(--ink); background: var(--card); padding: 34px 30px 30px; box-shadow: 7px 7px 0 rgba(13,27,36,.9); min-height: 380px; position: relative; }
+  #s08 .rcard .ico { width: 62px; height: 62px; border: 2.5px solid var(--ink); background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 32px; }
+  #s08 .rcard h3 { font-size: 38px; font-weight: 800; margin-top: 24px; line-height: 1.2; }
+  #s08 .rcard .en { font-family: var(--mono); font-size: 19px; letter-spacing: .1em; color: var(--muted); margin-top: 8px; }
+  #s08 .rcard p { margin-top: 18px; font-size: 26px; color: var(--ink-2); line-height: 1.5; }
+  #s08 .rcard .arrow { position: absolute; right: 24px; top: 26px; font-family: var(--mono); font-size: 28px; color: var(--muted); }
+
+  /* ============================================================
+     S09 — pricing & deploy
+     ============================================================ */
+  #s09 .head { position: absolute; left: 100px; top: 146px; width: 1720px; }
+  #s09 h2 { font-size: 96px; font-weight: 900; letter-spacing: -0.03em; margin-top: 28px; line-height: 1.05; }
+  #s09 .body { position: absolute; left: 100px; right: 100px; top: 474px; bottom: 132px; display: flex; gap: 44px; }
+  #s09 .plans { flex: 0 0 990px; display: grid; grid-template-columns: 1fr 1.08fr; gap: 26px; }
+  #s09 .plan { border: 2.5px solid var(--ink); background: var(--card); padding: 34px 34px 30px; position: relative; display: flex; flex-direction: column; }
+  #s09 .plan.pro { background: var(--ink); color: var(--card); box-shadow: 9px 9px 0 rgba(13,27,36,.22); }
+  #s09 .plan .pname { font-family: var(--mono); font-size: 24px; letter-spacing: .08em; font-weight: 700; }
+  #s09 .plan .price { font-size: 96px; font-weight: 900; letter-spacing: -0.04em; line-height: 1; margin-top: 14px; }
+  #s09 .plan .price small { font-family: var(--mono); font-size: 23px; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+  #s09 .plan.pro .price small { color: rgba(242,239,230,.6); }
+  #s09 .plan ul { margin: 20px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 11px; }
+  #s09 .plan li { font-size: 25px; line-height: 1.35; display: flex; gap: 12px; align-items: flex-start; }
+  #s09 .plan li::before { content: "✓"; color: var(--ok); font-weight: 800; flex: 0 0 auto; }
+  #s09 .plan.pro li::before { color: var(--accent); }
+  #s09 .plan .plabel { position: absolute; right: 22px; top: -16px; background: var(--accent); color: var(--accent-ink); border: 2px solid var(--ink); font-family: var(--mono); font-size: 18px; padding: 5px 12px; letter-spacing: .06em; }
+  #s09 .deploy { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+  #s09 .dbox { border: 2.5px solid var(--ink); background: var(--card); padding: 28px 30px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  #s09 .dbox h3 { font-size: 32px; font-weight: 800; display: flex; align-items: center; gap: 12px; }
+  #s09 .dbox .k { font-family: var(--mono); font-size: 19px; letter-spacing: .12em; color: var(--muted); }
+  #s09 .dbox p { margin-top: 10px; font-size: 25px; color: var(--ink-2); line-height: 1.45; }
+  #s09 .dbox code { font-family: var(--mono); font-size: 20px; background: var(--paper-2); padding: 3px 9px; border: 1px solid var(--line); white-space: nowrap; }
+
+  /* ============================================================
+     S10 — outro (dark)
+     ============================================================ */
+  #s10 .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-bottom: 40px; }
+  #s10 img.logo { width: 150px; height: 150px; border-radius: 34px; box-shadow: 8px 8px 0 rgba(201,242,77,.25); }
+  #s10 .name { font-size: 118px; font-weight: 900; letter-spacing: -0.04em; margin-top: 34px; }
+  #s10 .tag { font-size: 58px; font-weight: 800; margin-top: 14px; letter-spacing: -0.02em; }
+  #s10 .tag .hl { color: var(--accent-ink); }
+  #s10 .cn { margin-top: 26px; font-size: 36px; color: rgba(242,239,230,.75); }
+  #s10 .ctas { margin-top: 46px; display: flex; gap: 20px; align-items: center; }
+  #s10 .cta { border: 2.5px solid rgba(242,239,230,.5); padding: 16px 26px; font-family: var(--mono); font-size: 28px; letter-spacing: .02em; }
+  #s10 .cta.lime { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+  #s10 .mail { margin-top: 34px; font-size: 32px; color: rgba(242,239,230,.82); }
+  #s10 .mail b { color: var(--accent); font-weight: 700; letter-spacing: .01em; }
+  #s10 .mini { margin-top: 16px; font-family: var(--mono); font-size: 22px; color: rgba(242,239,230,.45); letter-spacing: .06em; }
+
+  /* ============================================================
+     TALL (1080 x 1920) overrides — Douyin vertical cut
+     ============================================================ */
+  body.tall .scene { width: 1080px; height: 1920px; }
+  body.tall .topbar { left: 64px; right: 64px; top: 70px; }
+  body.tall .brand img { width: 60px; height: 60px; border-radius: 14px; }
+  body.tall .brand .word { font-size: 36px; }
+  body.tall .top-right { font-size: 19px; }
+  body.tall .foot { left: 64px; right: 64px; bottom: 70px; font-size: 20px; }
+
+  body.tall #s01 .inner { left: 64px; right: 64px; top: 230px; width: auto; }
+  body.tall #s01 h1 { font-size: 128px; margin-top: 30px; }
+  body.tall #s01 .sub { font-size: 46px; margin-top: 30px; }
+  body.tall #s01 .desc { font-size: 30px; }
+  body.tall #s01 .chips { margin-top: 34px; gap: 14px; }
+  body.tall #s01 .chip { font-size: 22px; }
+  body.tall #s01 .hero-art { position: absolute; left: 64px; right: 64px; top: 1000px; width: auto; }
+  body.tall #s01 .tcard .tr { font-size: 24px; padding: 22px 20px; }
+  body.tall #s01 .tcard .th { font-size: 20px; padding: 16px 20px; }
+  body.tall #s01 .okchip { font-size: 26px; margin-top: 28px; }
+
+  body.tall #s02 .head { left: 64px; right: 64px; top: 210px; width: auto; }
+  body.tall #s02 h2 { font-size: 92px; }
+  body.tall #s02 .lead { font-size: 34px; margin-top: 26px; }
+  body.tall #s02 .cards { left: 64px; right: 64px; bottom: 170px; grid-template-columns: 1fr; gap: 22px; }
+  body.tall #s02 .pcard { min-height: 0; padding: 30px 32px; }
+  body.tall #s02 .pcard h3 { font-size: 40px; margin-top: 10px; }
+  body.tall #s02 .pcard p { font-size: 28px; }
+
+  body.tall .split { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 44px; padding: 210px 64px 150px; }
+  body.tall .split .col-text { flex: 0 0 auto; }
+  body.tall .split h2 { font-size: 88px; }
+  body.tall .split .lead { font-size: 32px; }
+  body.tall .split .bullets { margin-top: 30px; gap: 16px; }
+  body.tall .split .bullet { font-size: 30px; }
+  body.tall .split .col-shot { flex: 0 0 auto; }
+  body.tall .browser { box-shadow: 8px 8px 0 rgba(13,27,36,.9); }
+  body.tall #s03 .browser-body, body.tall #s04 .browser-body { height: auto; }
+  body.tall #s03 .col-shot .browser-body img { width: 112%; margin-left: -6%; }
+  body.tall .callout { position: static; margin-top: 18px; white-space: normal; font-size: 24px; align-self: flex-start; }
+  body.tall .pin { display: none; }
+
+  body.tall #s05 .head { left: 64px; right: 64px; top: 210px; width: auto; }
+  body.tall #s05 h2 { font-size: 92px; }
+  body.tall #s05 .lead { font-size: 33px; }
+  body.tall #s05 .exports { left: 64px; right: 64px; top: 600px; bottom: 300px; grid-template-columns: 1fr; gap: 26px; align-content: center; }
+  body.tall #s05 .ecard { min-height: 196px; }
+  body.tall #s05 .ecard { padding: 30px 34px; display: grid; grid-template-columns: 240px 1fr; align-items: center; column-gap: 26px; }
+  body.tall #s05 .ecard .ext { font-size: 66px; grid-row: span 2; }
+  body.tall #s05 .ecard h3 { margin-top: 0; }
+  body.tall #s05 .ecard p { font-size: 25px; }
+  body.tall #s05 .footnote { left: 64px; right: 64px; bottom: 160px; font-size: 27px; }
+
+  body.tall #s07 .head { left: 64px; right: 64px; top: 210px; width: auto; }
+  body.tall #s07 h2 { font-size: 88px; }
+  body.tall #s07 .lead { font-size: 33px; }
+  body.tall #s07 .flow { left: 64px; right: 64px; top: 640px; bottom: 360px; flex-direction: column; gap: 0; justify-content: center; }
+  body.tall #s07 .fbox { padding: 16px 24px; text-align: left; }
+  body.tall #s07 .fbox .t { font-size: 30px; margin-top: 4px; }
+  body.tall #s07 .fbox .d { font-size: 22px; margin-top: 2px; }
+  body.tall #s07 .farrow { flex: 0 0 34px; transform: rotate(90deg); font-size: 30px; }
+  body.tall #s07 .pills { left: 64px; right: 64px; bottom: 140px; gap: 14px; }
+  body.tall #s07 .chip { font-size: 21px; padding: 9px 15px; }
+
+  body.tall #s08 .head { left: 64px; right: 64px; top: 210px; width: auto; }
+  body.tall #s08 h2 { font-size: 92px; }
+  body.tall #s08 .lead { font-size: 33px; }
+  body.tall #s08 .roles { left: 64px; right: 64px; top: 600px; bottom: 160px; grid-template-columns: 1fr 1fr; gap: 26px; align-content: center; }
+  body.tall #s08 .rcard { min-height: 0; padding: 26px 26px 24px; box-shadow: 6px 6px 0 rgba(13,27,36,.9); }
+  body.tall #s08 .rcard h3 { font-size: 34px; margin-top: 16px; }
+  body.tall #s08 .rcard p { font-size: 24px; margin-top: 12px; }
+
+  body.tall #s09 .head { left: 64px; right: 64px; top: 210px; width: auto; }
+  body.tall #s09 h2 { font-size: 88px; }
+  body.tall #s09 .body { left: 64px; right: 64px; top: 500px; bottom: 150px; flex-direction: column; gap: 24px; }
+  body.tall #s09 .plans { flex: 0 0 auto; grid-template-columns: 1fr 1fr; gap: 18px; }
+  body.tall #s09 .plan { padding: 26px 24px; }
+  body.tall #s09 .plan .price { font-size: 72px; }
+  body.tall #s09 .plan li { font-size: 22px; }
+  body.tall #s09 .deploy { flex: 1; gap: 16px; }
+  body.tall #s09 .dbox { padding: 22px 24px; }
+  body.tall #s09 .dbox h3 { font-size: 30px; }
+  body.tall #s09 .dbox p { font-size: 24px; margin-top: 8px; }
+
+  body.tall #s10 .center { padding: 0 64px 60px; }
+  body.tall #s10 img.logo { width: 160px; height: 160px; }
+  body.tall #s10 .name { font-size: 132px; margin-top: 36px; }
+  body.tall #s10 .tag { font-size: 62px; }
+  body.tall #s10 .cn { font-size: 36px; }
+  body.tall #s10 .ctas { flex-direction: column; gap: 16px; }
+  body.tall #s10 .cta { font-size: 30px; }
+  body.tall #s10 .mail { font-size: 34px; }
+</style>
+</head>
+<body>
+<!-- ============================ S01 ============================ -->
+<section class="scene" id="s01">
+  <div class="topbar">
+    <div class="brand"><img src="../../public/icons/icon-512.png" alt=""><div class="word">BOMLift</div></div>
+    <div class="top-right">PDF → CSV · Bill of Materials</div>
+  </div>
+  <div class="inner">
+    <div class="eyebrow">BOMLIFT · PDF BOM EXTRACTOR</div>
+    <h1>PDFs in.<br><span class="hl">Clean BOM</span> out.</h1>
+    <div class="sub">供应商 PDF 报价单，秒变干净 BOM 表</div>
+    <div class="desc">多页拼接 · 逐行验算「数量 × 单价」 · 导出 CSV / Excel / JSON<br>为天天读规格书的硬件人而做。</div>
+    <div class="chips">
+      <span class="chip lime">开源 MIT</span>
+      <span class="chip">无 OCR · 纯本地解析</span>
+      <span class="chip">每月免费 10 页</span>
+    </div>
+  </div>
+  <div class="hero-art">
+    <div class="stamp">2 PAGES → 1 TABLE</div>
+    <div class="tcard">
+      <div class="th"><span>PART NO.</span><span>QTY</span><span>TOTAL</span></div>
+      <div class="tr"><b>NB-CON-2401</b><span>2</span><b>3.70</b></div>
+      <div class="tr"><b>NB-IC-8820</b><span>1</span><b>3.15</b></div>
+      <div class="tr"><b>NB-CAP-1005</b><span>120</span><b>0.50</b></div>
+      <div class="tr"><b>NB-LED-3300</b><span>4</span><b>0.07</b></div>
+    </div>
+    <div class="okchip">✓ QTY × PRICE OK · CONFIDENCE 100%</div>
+  </div>
+  <div class="foot">
+    <span>github.com/LiGWen/bomlift</span>
+    <span class="idx"><span class="bar"><i style="width:10%"></i></span><b>01</b> / 10</span>
+  </div>
+</section>
+
+<!-- ============================ S02 ============================ -->
+<section class="scene dark" id="s02">
+  <div class="topbar">
+    <div class="brand"><img src="../../public/icons/icon-512.png" alt=""><div class="word">BOMLift</div></div>
+    <div class="top-right">Why this is annoying</div>
+  </div>
+  <div class="head">
+    <div class="eyebrow">THE OLD WAY</div>
+    <h2>复制粘贴，<br>能把一张表<span style="color:var(--accent)">粘碎</span>。</h2>
+    <div class="lead">供应商发来的 PDF：没有表格线、跨页重复表头、语言五花八门。两小时对齐完，还不知道有没有算错。</div>
+  </div>
+  <div class="cards">
+    <div class="pcard">
+      <div class="no">01 / BROKEN COLUMNS</div>
+      <div class="xl">⇥</div>
+      <h3>列错位</h3>
+      <p>描述里带逗号、型号和封装粘成一块 <code>DO-214AA6</code>，粘到 Excel 全乱。</p>
+    </div>
+    <div class="pcard">
+      <div class="no">02 / SILENT MATH ERRORS</div>
+      <div class="xl">⚠</div>
+      <h3>算错没人发现</h3>
+      <p>供应商自己写着 <code>4 × 0.41 = 1.64</code>，小计却印成 <code>1.80</code>，靠人眼对不出来。</p>
+    </div>
+    <div class="pcard">
+      <div class="no">03 / EVERY SUPPLIER DIFFERS</div>
+      <div class="xl">⇄</div>
+      <h3>换一家就重来</h3>
+      <p>五种语言表头、美式 <code>1.80</code> 与欧式 <code>1,80</code>、右对齐的欧元报价，每家版式都不一样。</p>
+    </div>
+  </div>
+  <div class="foot">
+    <span>github.com/LiGWen/bomlift</span>
+    <span class="idx"><span class="bar"><i style="width:20%"></i></span><b>02</b> / 10</span>
+  </div>
+</section>
+
+<!-- ============================ S03 ============================ -->
+<section class="scene" id="s03">
+  <div class="topbar">
+    <div class="brand"><img src="../../public/icons/icon-512.png" alt=""><div class="word">BOMLift</div></div>
+    <div class="top-right">Drop a PDF · Get a table</div>
+  </div>
+  <div class="split">
+    <div class="col-text">
+      <div class="eyebrow">THREE MOVES · ABOUT 10 SECONDS</div>
+      <h2>拖进去。<br>拼成<span class="hl">一张表</span>。</h2>
+      <div class="lead">打开 /app，把报价单拖进虚线框——或者直接用内置样例。</div>
+      <div class="bullets">
+        <div class="bullet"><span class="tick">✓</span><div>两页、同表头 → 自动拼成 1 张表<small>2 pages → 1 table · 13 rows · 重复表头丢弃</small></div></div>
+        <div class="bullet"><span class="tick">✓</span><div>表头列角色自动识别<small>序号 / 型号 / 描述 / 封装 / 数量 / 单价 / 合计</small></div></div>
+        <div class="bullet"><span class="tick">✓</span><div>置信度 100% · 一次还原 13 行物料<small>表头 0.3 + 结构 0.3 + 对齐 0.2 + 洁净度 0.2</small></div></div>
+      </div>
+    </div>
+    <div class="col-shot">
+      <div class="browser">
+        <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="url">localhost:3000/app?sample=nx-240-connector-bom.pdf</div></div>
+        <div class="browser-body"><img src="../../assets/screens/app-result-nx.png" alt=""></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">
+    <span>github.com/LiGWen/bomlift</span>
+    <span class="idx"><span class="bar"><i style="width:30%"></i></span><b>03</b> / 10</span>
+  </div>
+</section>
+
+<!-- ============================ S04 ============================ -->
+<section class="scene" id="s04">
+  <div class="topbar">
+    <div class="brand"><img src="../../public/icons/icon-512.png" alt=""><div class="word">BOMLift</div></div>
+    <div class="top-right">It checks the table</div>
+  </div>
+  <div class="split">
+    <div class="col-text">
+      <div class="eyebrow">6 AUTOMATIC CHECKS</div>
+      <h2>它不止读表，<br>还会<span class="hl">验算</span>。</h2>
+      <div class="lead">每一行自己算一遍，每一页的印刷合计单独核对。</div>
+      <div class="bullets">
+        <div class="bullet"><span class="tick">!</span><div>第 3 行：4 × 0.41 = 1.64，小计却印着 1.80<small>line-math · 该行标红并打上 mismatch</small></div></div>
+        <div class="bullet"><span class="tick">✓</span><div>第 1 页印刷合计 19.04 对得上<small>printed-total · 按页核对，不全局乱加</small></div></div>
+        <div class="bullet"><span class="tick">✓</span><div>缺型号、重复型号单独提示<small>missing-part / duplicate-part</small></div></div>
+      </div>
+    </div>
+    <div class="col-shot" style="position:relative">
+      <div class="browser">
+        <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="url">localhost:3000/app?sample=fx-7-relay-quote.pdf</div></div>
+        <div class="browser-body"><img src="../../assets/screens/app-result-fx.png" alt=""></div>
+      </div>
+      <div class="callout warn" style="left: 30px; bottom: -26px;">! 4 × 0.41 = 1.64 ≠ 1.80</div>
+      <div class="callout lime" style="right: 18px; bottom: -18px;">Page 1 total 19.04 ✓</div>
+    </div>
+  </div>
+  <div class="foot">
+    <span>github.com/LiGWen/bomlift</span>
+    <span class="idx"><span class="bar"><i style="width:40%"></i></span><b>04</b> / 10</span>
+  </div>
+</section>
+
+<!-- ============================ S05 ============================ -->
+<section class="scene" id="s05">
+  <div class="topbar">
+    <div class="brand"><img src="../../public/icons/icon-512.png" alt=""><div class="word">BOMLift</div></div>
+    <div class="top-right">Edit in place · Export</div>
+  </div>
+  <div class="head">
+    <div class="eyebrow">EDIT ANY CELL · THEN EXPORT</div>
+    <h2>逐格可改，<span class="hl">导出即用</span>。</h2>
+    <div class="lead">结果表格的每一格都能点开改，改完自动重新验算；确认无误，一键带走。</div>
+  </div>
+  <div class="exports">
+    <div class="ecard">
+      <div class="tag">EXCEL 直接开</div>
+      <div class="ext">CSV<span></span></div>
+      <h3>UTF-8 带 BOM</h3>
+      <p>Excel 双击打开不乱码，列对齐不打折。</p>
+    </div>
+    <div class="ecard">
+      <div class="tag">PRO 样式导出</div>
+      <div class="ext">XLSX<span></span></div>
+      <h3>真数字 · 冻结表头</h3>
+      <p>自动筛选、问题行标红，另附 Summary 校验页。</p>
+    </div>
+    <div class="ecard">
+      <div class="tag">给程序用</div>
+      <div class="ext">JSON<span></span></div>
+      <h3>无损结构</h3>
+      <p>表格、行、校验结果完整保留，直接进管道。</p>
+    </div>
+  </div>
+  <div class="footnote">✦ 改一格，行内「数量 × 单价」标记立即重算 &nbsp;·&nbsp; 文件名自动为 &lt;原文件名&gt;-bom.&lt;扩展名&gt;</div>
+  <div class="foot">
+    <span>github.com/LiGWen/bomlift</span>
+    <span class="idx"><span class="bar"><i style="width:50%"></i></span><b>05</b> / 10</span>
+  </div>
+</section>
+
+<!-- ============================ S06 ============================ -->
+<section class="scene" id="s06">
+  <div class="topbar">
+    <div class="brand"><img src="../../public/icons/icon-512.png" alt=""><div class="word">BOMLift</div></div>
+    <div class="top-right">Honest about scans</div>
+  </div>
+  <div class="split">
+    <div class="col-text">
+      <div class="eyebrow">NO FAKE OCR</div>
+      <h2>扫描件？<br>直接说<span class="hl">做不了</span>。</h2>
+      <div class="lead">纯图片 PDF 没有文字层，BOMLift 会明确报 <span class="mono" style="font-size:26px;background:var(--paper-2);border:1px solid var(--line);padding:2px 8px">status: scanned</span>，需要先做 OCR——不假装输出一张空表。</div>
+      <div class="bullets">
+        <div class="bullet"><span class="tick">✓</span><div>能复制出文字的 PDF，就能读<small>文本层 PDF · ≤ 25 MB</small></div></div>
+        <div class="bullet"><span class="tick">✓</span><div>加密 / 损坏 / 非 PDF 明确报错<small>422 encrypted / corrupt · 415 not a PDF</small></div></div>
+      </div>
+    </div>
+    <div class="col-shot">
+      <div class="browser">
+        <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="url">localhost:3000/app?sample=hx-12-scanned.pdf</div></div>
+        <div class="browser-body"><img src="../../assets/screens/app-scanned.png" alt=""></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">
+    <span>github.com/LiGWen/bomlift</span>
+    <span class="idx"><span class="bar"><i style="width:60%"></i></span><b>06</b> / 10</span>
+  </div>
+</section>
+
+<!-- ============================ S07 ============================ -->
+<section class="scene dark" id="s07">
+  <div class="topbar">
+    <div class="brand"><img src="../../public/icons/icon-512.png" alt=""><div class="word">BOMLift</div></div>
+    <div class="top-right">How it works</div>
+  </div>
+  <div class="head">
+    <div class="eyebrow">PURE TEXT-LAYER GEOMETRY</div>
+    <h2>解析，在你自己的机器里完成。</h2>
+    <div class="lead">不用布局模型、不做 OCR、不调云端 API。只读 PDF 的文本层坐标，用规则把行与列拼回来。</div>
+  </div>
+  <div class="flow">
+    <div class="fbox"><div class="k">01 · INPUT</div><div class="t">PDF 字节</div><div class="d">pdfjs-dist 读取文本层</div></div>
+    <div class="farrow">→</div>
+    <div class="fbox"><div class="k">02 · TOKENS</div><div class="t">坐标聚类</div><div class="d">按基线聚成行 · 合并粘连</div></div>
+    <div class="farrow">→</div>
+    <div class="fbox"><div class="k">03 · COLUMNS</div><div class="t">列模型</div><div class="d">表头锚点 + 右对齐数值锚点</div></div>
+    <div class="farrow">→</div>
+    <div class="fbox"><div class="k">04 · VERIFY</div><div class="t">角色与校验</div><div class="d">6 项检查 + 置信度</div></div>
+    <div class="farrow">→</div>
+    <div class="fbox"><div class="k">05 · OUTPUT</div><div class="t">BomDocument</div><div class="d">CSV / XLSX / JSON</div></div>
+  </div>
+  <div class="pills">
+    <span class="chip">PDF 不上传 · 不留存</span>
+    <span class="chip">可选大模型兜底：只发表格文本，默认关闭</span>
+    <span class="chip">Node 20+ · 约 350 MB 内存</span>
+    <span class="chip">Docker / Vercel / 任意 Node 主机</span>
+  </div>
+  <div class="foot">
+    <span>github.com/LiGWen/bomlift</span>
+    <span class="idx"><span class="bar"><i style="width:70%"></i></span><b>07</b> / 10</span>
+  </div>
+</section>
+
+<!-- ============================ S08 ============================ -->
+<section class="scene" id="s08">
+  <div class="topbar">
+    <div class="brand"><img src="../../public/icons/icon-512.png" alt=""><div class="word">BOMLift</div></div>
+    <div class="top-right">Who it is for</div>
+  </div>
+  <div class="head">
+    <div class="eyebrow">BUILT FOR PEOPLE WHO READ SPEC SHEETS</div>
+    <h2>为天天读规格书的人而做。</h2>
+    <div class="lead">只要你在重复"选 PDF → 复制 → 粘进 Excel → 对数字"，这套流程就归你。</div>
+  </div>
+  <div class="roles">
+    <div class="rcard">
+      <div class="arrow">↗</div>
+      <div class="ico">⌕</div>
+      <h3>硬件采购<br>寻源</h3>
+      <div class="en">BUYER / SOURCING</div>
+      <p>三家供应商的报价单变三张表，逐行比单价、核合计。</p>
+    </div>
+    <div class="rcard">
+      <div class="arrow">↗</div>
+      <div class="ico">⚙</div>
+      <h3>小工厂<br>电子厂跟单</h3>
+      <div class="en">SMALL FACTORY / MERCHANDISER</div>
+      <p>客户发来的 BOM 一键变成自己的采购清单，导进 ERP。</p>
+    </div>
+    <div class="rcard">
+      <div class="arrow">↗</div>
+      <div class="ico">✈</div>
+      <h3>外贸业务<br>代理商</h3>
+      <div class="en">EXPORT SALES / AGENT</div>
+      <p>德文、法文、英文报价单，整理成干净的中文报价表。</p>
+    </div>
+    <div class="rcard">
+      <div class="arrow">↗</div>
+      <div class="ico">⌘</div>
+      <h3>SQE /<br>器件工程师</h3>
+      <div class="en">SQE / COMPONENT ENGINEER</div>
+      <p>从规格书、Datasheet 里抽参数表，建自己的物料库。</p>
+    </div>
+  </div>
+  <div class="foot">
+    <span>github.com/LiGWen/bomlift</span>
+    <span class="idx"><span class="bar"><i style="width:80%"></i></span><b>08</b> / 10</span>
+  </div>
+</section>
+
+<!-- ============================ S09 ============================ -->
+<section class="scene" id="s09">
+  <div class="topbar">
+    <div class="brand"><img src="../../public/icons/icon-512.png" alt=""><div class="word">BOMLift</div></div>
+    <div class="top-right">Pricing · Self-host</div>
+  </div>
+  <div class="head">
+    <div class="eyebrow">PAY FOR PAGES, NOT FOR SEATS</div>
+    <h2>按页付费，不按人头。</h2>
+  </div>
+  <div class="body">
+    <div class="plans">
+      <div class="plan">
+        <div class="pname">FREE</div>
+        <div class="price">$0 <small>/ 永久</small></div>
+        <ul>
+          <li>每月 10 页</li>
+          <li>有框 / 无框线表格都能读</li>
+          <li>多页 BOM 自动拼接</li>
+          <li>全部校验 + 表格内编辑</li>
+          <li>CSV 与 JSON 导出</li>
+        </ul>
+      </div>
+      <div class="plan pro">
+        <div class="plabel">FOR DAILY QUOTING</div>
+        <div class="pname">PRO</div>
+        <div class="price">$19 <small>/ 月</small></div>
+        <ul>
+          <li>每月 500 页</li>
+          <li>包含 Free 全部能力</li>
+          <li>样式化 XLSX + Summary 页</li>
+          <li>低置信度表格可选 LLM 修复</li>
+          <li>离线授权码，支持开票采购</li>
+        </ul>
+      </div>
+    </div>
+    <div class="deploy">
+      <div class="dbox">
+        <div class="k">SELF-HOST IN ONE COMMAND</div>
+        <h3>开源 MIT · Docker 一键起</h3>
+        <p><code>docker compose up -d --build</code><br><span style="font-size:21px;color:var(--muted)">或</span> <code>npm run build &amp;&amp; npm start</code></p>
+      </div>
+      <div class="dbox">
+        <div class="k">DESKTOP · ANDROID · iOS</div>
+        <h3>装进手机，像 App 一样全屏用</h3>
+        <p>PWA 清单 + Service Worker，安卓 Chrome 添加到主屏幕即可。</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot">
+    <span>github.com/LiGWen/bomlift</span>
+    <span class="idx"><span class="bar"><i style="width:90%"></i></span><b>09</b> / 10</span>
+  </div>
+</section>
+
+<!-- ============================ S10 ============================ -->
+<section class="scene dark" id="s10">
+  <div class="center">
+    <img class="logo" src="../../public/icons/icon-512.png" alt="">
+    <div class="name">BOMLift</div>
+    <div class="tag">PDFs in. <span class="hl">Clean BOM</span> out.</div>
+    <div class="cn">把供应商的 PDF，变成你能直接用的 BOM 表。</div>
+    <div class="ctas">
+      <div class="cta lime">GitHub · LiGWen/bomlift</div>
+      <div class="cta">npm install &amp;&amp; npm run dev</div>
+      <div class="cta">开源 MIT · 可自部署</div>
+    </div>
+    <div class="mail">合作与定制：<b>leen_wh@163.com</b></div>
+    <div class="mini">STAR · ISSUE · PR — ALL WELCOME</div>
+  </div>
+  <div class="foot">
+    <span>github.com/LiGWen/bomlift</span>
+    <span class="idx"><span class="bar"><i style="width:100%"></i></span><b>10</b> / 10</span>
+  </div>
+</section>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  if (params.get('layout') === 'tall') document.body.classList.add('tall');
+  const s = (params.get('s') || '01').padStart(2, '0');
+  const el = document.getElementById('s' + s);
+  if (el) el.classList.add('on');
+</script>
+</body>
+</html>

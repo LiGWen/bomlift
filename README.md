@@ -34,6 +34,15 @@
   <a href="docs/PRODUCT.md#路线图">Roadmap</a>
 </p>
 
+## 宣传视频（83 秒 · 中文配音）
+
+<p align="center">
+  <a href="docs/video/bomlift-promo.mp4"><img src="docs/video/poster.jpg" alt="BOMLift 宣传视频：PDFs in. Clean BOM out." width="100%" /></a>
+</p>
+
+> 1080p 中文配音版：[`docs/video/bomlift-promo.mp4`](docs/video/bomlift-promo.mp4)（1920×1080 横屏） · [`docs/video/bomlift-promo-vertical.mp4`](docs/video/bomlift-promo-vertical.mp4)（1080×1920 竖屏 · 抖音）
+> 分镜脚本、旁白台本与重制方法见 [`docs/video/storyboard.md`](docs/video/storyboard.md)；抖音发布文案见 [`docs/marketing/douyin.md`](docs/marketing/douyin.md)。
+
 ---
 
 ## What it does
@@ -254,6 +263,10 @@ public/
   samples/             5 bundled PDFs used in the UI and tests
   sw.js, manifest.webmanifest, icons/, og.png
 scripts/
+  video/frames.html    promo frames as HTML/CSS (wide + tall layouts)
+  make-frames.sh       headless Chrome → docs/video/frames*/
+  make-voice.sh        edge-tts narration → docs/video/audio/
+  make-video.sh        ffmpeg → docs/video/bomlift-promo*.mp4
   make_samples.py      generates the sample PDFs with ReportLab
   make_assets.py       icons + OG image (Pillow)
   shots.mjs            Playwright screenshots of the live app
@@ -297,7 +310,7 @@ npm run verify    # npm test && next build
 - **怎么做**：不依赖云服务、不做 OCR；用 `pdf.js` 读取文本层坐标，规则化地重建行与列（表头锚点 + 右对齐数值列 + 粘连词切分），多页同表头自动拼接，逐行校验 `数量 × 单价 = 小计` 并核对每页印刷合计。
 - **怎么用**：`npm install && npm run dev` → 打开 `/app` → 拖入 PDF 或选内置样例 → 表格里直接改单元格 → 导出。5 个内置样例覆盖：跨页无框线 BOM、右对齐欧元报价（含一行算错）、图片扫描件。
 - **文档**：[产品介绍](docs/PRODUCT.md) · [使用说明](docs/USAGE.md) · [安装部署](docs/INSTALL.md) · [安卓说明](docs/ANDROID.md)
-- **宣传视频**：就是上方这张 GIF，源文件 `assets/promo.gif`，由 `scripts/make_promo.py` 从真实运行截图合成。
+- **宣传视频**：上方 GIF 源文件为 `assets/promo.gif`（`scripts/make_promo.py`）；另有 83 秒中文配音版 `docs/video/bomlift-promo.mp4`（横屏）与 `bomlift-promo-vertical.mp4`（竖屏 · 抖音），由 `scripts/make-frames.sh` + `make-voice.sh` + `make-video.sh` 从真实截图与旁白合成；抖音发布文案见 `docs/marketing/douyin.md`。
 
 ## License
 
