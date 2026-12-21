@@ -1,0 +1,11 @@
+node_modules
+.next
+.data
+.git
+.env
+.env.local
+tests
+docs
+assets
+public/promo
+*.md

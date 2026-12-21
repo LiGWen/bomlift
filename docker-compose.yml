@@ -1,0 +1,14 @@
+services:
+  bomlift:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file:
+      - path: .env.local
+        required: false
+    environment:
+      NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-http://localhost:3000}
+    volumes:
+      # Usage counters and plan state survive container rebuilds.
+      - ./data:/app/.data
+    restart: unless-stopped

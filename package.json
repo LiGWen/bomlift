@@ -1,0 +1,35 @@
+{
+  "name": "bomlift",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Extract structured BOM and parts tables from PDF spec sheets into CSV, XLSX and JSON.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "test": "tsx tests/run.ts",
+    "smoke": "node tests/smoke.mjs",
+    "samples": "python scripts/make_samples.py",
+    "assets": "python scripts/make_assets.py",
+    "shots": "node scripts/shots.mjs",
+    "promo": "python scripts/make_promo.py",
+    "verify": "npm test && npm run build"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "next": "^15.5.31",
+    "pdfjs-dist": "4.10.38",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "stripe": "^17.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "playwright": "^1.66.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
